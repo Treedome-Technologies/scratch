@@ -9,3 +9,4 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    assignees: [nathanzm]

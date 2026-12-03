@@ -18,10 +18,11 @@ Keep these current in the same change as the code. Write them in the present ten
 ## Develop
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install --require-hashes --only-binary :all: -r requirements-dev.txt
 ruff format && ruff check && mypy
 pytest --cov --cov-branch --cov-report=term-missing --cov-fail-under=100
 ```
+- Dev tools: change `requirements-dev.in`, then regenerate the hashed `requirements-dev.txt` with `pip install pip-tools && pip-compile --generate-hashes --strip-extras requirements-dev.in`. Dependabot does this for version updates.
 - Layout: code in `src/<package>/`, tests in `tests/`. Mark tests that use real external dependencies with `@pytest.mark.integration`.
 - **Coverage is 100% line and branch.** Exclude a line only with an inline reason (`# pragma: no cover - <why>`). Never lower the floor.
 - Code style: idiomatic Python (PEP 8 via ruff); every function and class has a docstring; diagnostics go through `logging`, never `print`. Text files use LF line endings.
