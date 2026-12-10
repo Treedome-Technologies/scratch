@@ -25,3 +25,5 @@ Report vulnerabilities privately; see [SECURITY.md](https://github.com/nathanzm/
 ## License
 
 [MIT](LICENSE).
+
+The bots post scripted reports on every pull request here; see the `.github` repository for how they work.
