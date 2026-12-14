@@ -1,4 +1,5 @@
 # Bot reports: the Treedome bots' scripted reports on pull requests, after ci finishes.
+# A pull request that changes this file gets a workflow-changes report from Karen.
 name: bot-reports
 
 on:
