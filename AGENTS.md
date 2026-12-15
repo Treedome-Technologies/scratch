@@ -18,17 +18,18 @@ Keep these current in the same change as the code. Write them in the present ten
 ## Develop
 ```sh
 python3 -m venv .venv && . .venv/bin/activate
-pip install --require-hashes --only-binary :all: -r requirements-dev.txt
+curl -fsSLo .venv/shared-requirements-dev.txt https://raw.githubusercontent.com/nathanzm/.github/main/python/requirements-dev.txt
+pip install --require-hashes --only-binary :all: -r .venv/shared-requirements-dev.txt
 ruff format && ruff check && mypy
 pytest --cov --cov-branch --cov-report=term-missing --cov-fail-under=100
 ```
-- Dev tools: change `requirements-dev.in`, then regenerate the hashed `requirements-dev.txt` with `pip install pip-tools && pip-compile --generate-hashes --strip-extras requirements-dev.in`. Dependabot does this for version updates.
+- Dev tools: the shared, hashed set in `nathanzm/.github` (`python/requirements-dev.txt`), the same file the CI gate installs; it's bumped there. A tool only this repo needs goes in its own hashed `requirements-dev.txt` (extras only); one that other repos use too goes in the shared set.
 - Layout: code in `src/<package>/`, tests in `tests/`. Mark tests that use real external dependencies with `@pytest.mark.integration`.
 - **Coverage is 100% line and branch.** Exclude a line only with an inline reason (`# pragma: no cover - <why>`). Never lower the floor.
 - Code style: idiomatic Python (PEP 8 via ruff); every function and class has a docstring; diagnostics go through `logging`, never `print`. Text files use LF line endings.
 
 ## CI (required to merge)
-`.github/workflows/ci.yml` calls the shared workflows in `nathanzm/.github`: a gitleaks secret scan, the vendor-file ban, dependency review (on public PRs), and the Python checks above. They're pinned by commit SHA; Dependabot keeps the pins and `requirements-dev.txt` current.
+`.github/workflows/ci.yml` calls the shared workflows in `nathanzm/.github`: a gitleaks secret scan, the vendor-file ban, dependency review (on public PRs), and the Python checks above. Every pin (actions by commit SHA, the Python dev tools by hash) lives in `nathanzm/.github`, so this repo pins nothing and has no Dependabot config.
 
 ## Contributing
 - Branch from `main` and open a PR. PRs are squash-merged, and the branch is deleted on merge.
